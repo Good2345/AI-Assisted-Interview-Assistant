@@ -71,11 +71,27 @@ if audio_answer is not None and st.button("Submit Answer"):
         time.sleep(2.5)
         st.session_state.last_transcript = transcript
         st.session_state.last_metrics = metrics
+        st.session_state.messages.append({"role": "user", "content": transcript})
+        if st.session_state.q_count >=3:
+            st.session_state.messages.append({
+                "role":"user",
+                "content":"That was my 3rd answer. Give me a warm, encoouraging 3-bullet Final Report Card Covering what i did well, one gentle tip to improve."
+            })
+        next_reply = ask_homie(st.session_state.messages)
+        st.session_state.messages.append({"role": "assistant", "content": next_reply})
+        st.session_state.current_question = next_reply
+        st.session_state.question_audio = speak_text(next_reply)
+        st.session_state.q_count += 1
+        st.rerun()
 if st.session_state.last_metrics:
     st.divider()
-    st.write("**What Homie heard..**",st.session_state.last_transcript)
+    st.write("**What Homie heard.....**",st.session_state.last_transcript or "(No speech detected- try speaking again)")
     col1, col2, col3 = st.columns(3)
     col1.metric("Words per 15s", st.session_state.last_metrics["words_per_15s"],st.session_state.last_metrics["pace_label"])
     col2.metric("Speed(Words per Minute)", st.session_state.last_metrics["wpm"])
     col3.metric("Filler Words Count", st.session_state.last_metrics["filler_count"])
-       
+if st.session_state.q_count >=3:
+    st.ask_homie({"role": "assistant","content":"warm 3-bullet Final report card"})
+if st.button("Practice another Topic"):
+    st.session_state.clear()
+    st.rerun()       
