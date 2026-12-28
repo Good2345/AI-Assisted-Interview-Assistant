@@ -4,6 +4,13 @@ import time
 import streamlit as st
 from analyzer import analyze_speech
 from sarvam_helpers import ask_homie, transcribe_audio, speak_text
+def homie_avatar(mood="asking"):
+    if mood == "asking":
+        face = '<path d="M36 31 Q42 28 48 31 M52 31 Q58 28 64 31" stroke="#1F2937" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="42" cy="41" r="2.5" fill="#1F2937"/><circle cx="58" cy="41" r="2.5" fill="#1F2937"/><path d="M43 52 Q50 58 57 52" stroke="#1F2937" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+    else:
+        face = '<path d="M36 32 L47 32 M53 27 Q58 24 64 28" stroke="#1F2937" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="44" cy="39" r="2.5" fill="#1F2937"/><circle cx="60" cy="39" r="2.5" fill="#1F2937"/><circle cx="50" cy="54" r="2.5" fill="#1F2937"/><circle cx="80" cy="24" r="2.5" fill="#64748B"/><circle cx="86" cy="18" r="4" fill="#64748B"/><circle cx="93" cy="11" r="5.5" fill="#64748B"/>'
+    return f'<svg width="72" height="72" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="48" fill="#E8F0FE"/><path d="M20 95 C20 72, 80 72, 80 95 Z" fill="#1E293B"/><polygon points="44,73 56,73 50,86" fill="#FFFFFF"/><polygon points="48,74 52,74 54,93 50,96 46,93" fill="#EF4444"/><circle cx="50" cy="43" r="21" fill="#FDBA74"/><path d="M29 40 C29 20, 71 20, 71 40 C66 28, 34 28, 29 40 Z" fill="#1F2937"/>{face}</svg>'
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 if "current_question" not in st.session_state:
@@ -49,8 +56,14 @@ if st.button("Start Practice"):
         st.warning("Please enter both topic and background first!")
 
 if st.session_state.current_question:
-    st.subheader("Homie asks:")
-    st.write(st.session_state.current_question)
+    col_avatar, col_text = st.columns([1,6])
+    with col_avatar:
+        avatar_box = st.empty()
+        avatar_box.markdown(homie_avatar("asking"),unsafe_allow_html= True)
+    with col_text:
+        st.subheader("Homie asks:" if st.session_state.q_count <=3 else "Homie's Final Report Card:")
+        st.write(st.session_state.current_question)
+    
     if st.session_state.question_audio:
        st.audio(
            st.session_state.question_audio,
@@ -60,6 +73,7 @@ if st.session_state.current_question:
          )
 audio_answer =   st.audio_input("Record your answer" , key =f"mic_{st.session_state.q_count}")
 if audio_answer is not None and st.button("Submit Answer"):
+    avatar_box.markdown(homie_avatar("Thinking..."), unsafe_allow_html=True)
     with st.spinner("Homie is analyzing your answer..."):
         with open("user_answer.wav", "wb") as f:
             f.write(audio_answer.getvalue())
@@ -72,11 +86,15 @@ if audio_answer is not None and st.button("Submit Answer"):
         st.session_state.last_transcript = transcript
         st.session_state.last_metrics = metrics
         st.session_state.messages.append({"role": "user", "content": transcript})
+        spoken_text = transcript.strip() if transcript.strip() else "(The Student stayed silent or could not answer.)"
         if st.session_state.q_count >=3:
-            st.session_state.messages.append({
-                "role":"user",
-                "content":"That was my 3rd answer. Give me a warm, encoouraging 3-bullet Final Report Card Covering what i did well, one gentle tip to improve."
-            })
+            user_msg = (
+                f"{spoken_text}\n\n"
+                "[Instruction:That was my 3rd and final answer.Give me a warm encouraging" "3-bullet final report card covering what i did well, one gentle tip to improve, ]"
+            )
+        else:
+            user_msg = spoken_text
+        st.session_state.messages.append({"role":"user","content":user_msg})   
         next_reply = ask_homie(st.session_state.messages)
         st.session_state.messages.append({"role": "assistant", "content": next_reply})
         st.session_state.current_question = next_reply
