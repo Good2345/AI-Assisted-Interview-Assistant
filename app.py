@@ -12,7 +12,7 @@ if "question_audio" not in st.session_state:
     st.session_state.question_audio = None
 if "q_count" not in st.session_state:
     st.session_state.q_count = 0
-if "last transcript" not in st.session_state:
+if "last_transcript" not in st.session_state:
     st.session_state.last_transcript = ""
 if "last_metrics" not in st.session_state:
     st.session_state.last_metrics = None
@@ -90,8 +90,7 @@ if st.session_state.last_metrics:
     col1.metric("Words per 15s", st.session_state.last_metrics["words_per_15s"],st.session_state.last_metrics["pace_label"])
     col2.metric("Speed(Words per Minute)", st.session_state.last_metrics["wpm"])
     col3.metric("Filler Words Count", st.session_state.last_metrics["filler_count"])
-if st.session_state.q_count >=3:
-    st.ask_homie({"role": "assistant","content":"warm 3-bullet Final report card"})
+
 if st.button("Practice another Topic"):
     st.session_state.clear()
     st.rerun()       
