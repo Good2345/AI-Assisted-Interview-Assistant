@@ -9,16 +9,23 @@ Homie is a AI Assisted Interview and Viva practice coach built for students who 
 
 ✨ Key Features
 
-• Dual Practice Modes: Switch between College/School Viva (conceptual depth & lab follow-ups) and Job/Internship Interview (structured communication & problem-solving).
+• Dual Practice Modes: Switch between College/School Viva and Job/Internship Interview 
+
 • Real-Time Speech Pacing (analyzer.py): Calculates Words per 15 seconds (to catch sudden nervous rushing), Words Per Minute (WPM), and Filler Word Count (um, uh, basically, like, etc.).
+
 • Verbatim Voice Transcription (Saaras): Captures exact spoken transcripts without scrubbing out hesitations or filler words.
+
 • Supportive AI Evaluation & Follow-Ups (Sarvam 105B): Gently verifies factual accuracy, explains missing concepts in simple words, and asks relevant follow-up questions.
-• Natural Indian-English Voice & Interactive Avatar (Bulbul): Speaks questions aloud automatically with a custom SVG suit-and-tie interviewer avatar that shifts between Asking and Thinking states.
+
+• Natural Indian-English Voice & Interactive Avatar (Bulbul): Speaks questions aloud automatically with a custom SVG suit-and-tie interviewer avatar.
+
 • 3-Question Final Report Card: Wraps up every session with an encouraging 3-bullet summary highlighting strengths, one gentle tip, and a motivating closing note.
 
 
 🛠️ Sarvam AI Stack Used
 
 1. Sarvam 105B (sarvam-105b-conversations): Generates tailored viva/interview questions, checks factual correctness, and writes the Final Report Card.
+
 2. Saaras (saaras:v4): Transcribes recorded user audio in verbatim mode to preserve filler words for speech analysis.
+
 3. Bulbul (bulbul:v4-flash): Converts Homie's responses into natural Indian-English speech (24kHz WAV). The voice assistant is specifically designed to mimic the speaking tone and persona of an interviewer.
