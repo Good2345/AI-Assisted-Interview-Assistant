@@ -14,7 +14,7 @@ def ask_homie(messages):
     return response.choices[0].message.content
 def transcribe_audio(audio_file_path):
     with open(audio_file_path, "rb") as audio_file:
-        response = client.speech_to_text.transcribe(file=audio_file, model="saaras:v3", mode="verbatim")
+        response = client.speech_to_text.transcribe(file=("user_answer.wav", audio_file, "audio/wav"), model="saaras:v3", mode="verbatim")
         return response.transcript
 def speak_text(text):
    response = client.text_to_speech.convert(text=text,language_code= "en-IN", speaker="kalpit_en_edtech",model="bulbul:v4-flash",pace = 0.95,speech_sample_rate = 24000,output_audio_codec ="wav")
