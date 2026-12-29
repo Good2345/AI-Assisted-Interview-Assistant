@@ -1,4 +1,4 @@
-
+i
 
 🎙️ Homie — AI Viva & Interview Practice Buddy
 
@@ -29,3 +29,12 @@ Homie is a AI Assisted Interview and Viva practice coach built for students who 
 2. Saaras (saaras:v4): Transcribes recorded user audio in verbatim mode to preserve filler words for speech analysis.
 
 3. Bulbul (bulbul:v4-flash): Converts Homie's responses into natural Indian-English speech (24kHz WAV). The voice assistant is specifically designed to mimic the speaking tone and persona of an interviewer.
+
+📂 Project Structure
+
+AI-Assisted-Interview-Assistant/
+├── app.py              # Streamlit UI, audio loop, SVG avatar & session state
+├── sarvam_helpers.py   # Sarvam SDK wrappers (LLM, STT, TTS)
+├── analyzer.py         # Custom WPM, 15-sec pace, and filler word analyzer
+├── requirements.txt    # Python dependencies
+└── .gitignore          # Excludes .env, __pycache__, and temporary .wav files
