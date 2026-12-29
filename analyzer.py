@@ -14,7 +14,7 @@ def analyze_speech(transcript,duration_seconds):
     def filler_words(transcript):
         filler_words = ['um', 'uh', 'like', 'so', 'actually', 'basically', 'literally']
         words = transcript.split()
-        filler_count = sum(1 for word in words if word.lower() in filler_words)
+        filler_count = sum(1 for word in words if word.lower().strip(".,!?") in filler_words)
         return filler_count
     def get_pace_label(words_15s):
         if words_15s < 25:
