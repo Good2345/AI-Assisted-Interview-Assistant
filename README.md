@@ -30,11 +30,18 @@ Homie is a AI Assisted Interview and Viva practice coach built for students who 
 
 3. Bulbul (bulbul:v4-flash): Converts Homie's responses into natural Indian-English speech (24kHz WAV). The voice assistant is specifically designed to mimic the speaking tone and persona of an interviewer.
 
-📂 Project Structure
+🚀 Run Locally 
 
-AI-Assisted-Interview-Assistant/
-├── app.py              # Streamlit UI, audio loop, SVG avatar & session state
-├── sarvam_helpers.py   # Sarvam SDK wrappers (LLM, STT, TTS)
-├── analyzer.py         # Custom WPM, 15-sec pace, and filler word analyzer
-├── requirements.txt    # Python dependencies
-└── .gitignore          # Excludes .env, __pycache__, and temporary .wav files
+1. Clone the repository:
+git clone https://github.com/Good2345/AI-Assisted-Interview-Assistant.git
+cd AI-Assisted-Interview-Assistant
+
+2. Install dependencies:
+pip install streamlit sarvamai python-dotenv
+
+3. Add your sarvam API key:
+Create a .env file in root folder and add 
+SARVAM_API_KEY="your_sarvam_api_key_here"
+
+4. Start the app: 
+streamlit run app.py
